@@ -120,7 +120,7 @@ Treat 2 and 3 as failures, never as passes.
 **GitHub Actions.** Build and start both versions, then:
 
 ```yaml
-- uses: SlavaDoroshenko/perfgate@6eac19c58f8004530db91a094edc57866cb14dfe # v0.1.0
+- uses: SlavaDoroshenko/perfgate@5a9e3fa353052b356e462f70a3729724b02166df # v0.2.0
   with:
     base-url: http://127.0.0.1:4173/
     pr-url: http://127.0.0.1:4174/

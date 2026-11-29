@@ -17,10 +17,10 @@ The entry point is `perfgate`; `perfgate comment ...` runs the
 ## Published image
 
 Release tags publish `ghcr.io/slavadoroshenko/perfgate:<tag>` and `:latest`
-(`.github/workflows/release.yml`, after a pinned-browser check). v0.1.0:
+(`.github/workflows/release.yml`, after a pinned-browser check). v0.2.0:
 
 ```sh
-docker pull ghcr.io/slavadoroshenko/perfgate:v0.1.0@sha256:c5d1b1964c94dc3ca5505e52860df5008095e9a63573f8c962b6650e1e81dd8b
+docker pull ghcr.io/slavadoroshenko/perfgate:v0.2.0@sha256:969ef4d2a0e6e97f303082cb2eda1461697a411ada978a36485eb6c5031ec45f
 ```
 
 ## Build
