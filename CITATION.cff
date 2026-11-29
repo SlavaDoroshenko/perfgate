@@ -9,8 +9,8 @@ authors:
 doi: 10.5281/zenodo.24352383
 repository-code: https://github.com/SlavaDoroshenko/perfgate
 license: MIT
-version: 0.1.0
-date-released: 2026-11-18
+version: 0.2.0
+date-released: 2026-11-29
 keywords:
   - web performance
   - performance regression
