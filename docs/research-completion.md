@@ -1,6 +1,6 @@
 # Research completion contract
 
-Updated 30 October 2026. A completed, reproducible empirical study is a required
+Updated 29 November 2026 (status column); the rest as of 30 October 2026. A completed, reproducible empirical study is a required
 project outcome before the thesis submission. A functioning CLI alone does not
 satisfy this milestone. Negative results and clearly bounded applicability are
 valid outcomes; the plan does not promise that every detector will succeed.
@@ -9,16 +9,16 @@ valid outcomes; the plan does not promise that every detector will succeed.
 
 | Question | Completion evidence | Current status |
 |---|---|---|
-| RQ1: noise and sensitivity | Validated corpus, per-configuration uncertainty and MDE at 5/10/20 loads; fixed versions/builds | Implemented; refreshed tables in progress |
-| RQ2: detection rules | Common observations for all methods; A/A false alarms, injected power, measured effects, intervals and exclusion counts | Eleven historical rules plus exploratory permutation mean; whole-job validation added |
-| RQ3: run order | Repeated real A/A comparisons, per-page and whole-check false alarms, fair sample counts | Repeated advantage of alternating order; final policy differs from historical RQ3 |
-| Distribution shape | Explicit data-generating processes and null hypotheses; heavy tails, rare stalls and dependence; browser follow-up | Reproducible simulation implemented; browser tail experiment pending |
-| Complete gate | Frozen metric family, margins, sample count and zero-baseline behavior; suite-level error rates | Candidate implemented, retrospective evaluation available |
-| Prospective validation | Freeze before acquisition; untouched later data; disclose every policy change | Protocol below; future sample collection cannot be completed in one session |
-| Resource budget | Warmup/measurement/analysis time, same-load and same-time comparisons separated | New measurements record durations; historical durations incomplete |
-| External validity | Repeated OSS cases, additional local pages/sessions, actual sitespeed comparison with balanced tool order | OSS replicated; local/tool pilots need further expansion |
-| History | Past-only training, later evaluation, overlap/dependence acknowledged; calibrate alert clusters/delay, not only window counts | Prototype and diagnostics; automatic blocking not justified |
-| Reproducibility | Frozen data/source checksums, versioned protocols, scripts, tables, seeds, explicit exclusions | Available by stage; final release/archive pending |
+| RQ1: noise and sensitivity | Validated corpus, per-configuration uncertainty and MDE at 5/10/20 loads; fixed versions/builds | Done: [research-2026-10-18](research-2026-10-18.md), refreshed in [research-2026-10-30](research-2026-10-30.md) |
+| RQ2: detection rules | Common observations for all methods; A/A false alarms, injected power, measured effects, intervals and exclusion counts | Done: eleven rules plus permutation mean, whole-job validation ([rq2-methods](rq2-methods.md)) |
+| RQ3: run order | Repeated real A/A comparisons, per-page and whole-check false alarms, fair sample counts | Done: repeated advantage of alternating order ([rq3](rq3.md)), also under background load ([follow-up](extensions-2026-11-18.md)) |
+| Distribution shape | Explicit data-generating processes and null hypotheses; heavy tails, rare stalls and dependence; browser follow-up | Done: simulation, [browser pilot](tail-browser-results-2026-10-30.md), count rule confirmed on new data ([followup-2026-11-25](followup-2026-11-25.md)) |
+| Complete gate | Frozen metric family, margins, sample count and zero-baseline behavior; suite-level error rates | Done: frozen 30 October, evaluated prospectively ([confirmatory](prospective-confirmatory-2026-11-11.md)) |
+| Prospective validation | Freeze before acquisition; untouched later data; disclose every policy change | Done: [confirmatory cohort](prospective-confirmatory-2026-11-11.md), [follow-up cohorts](extensions-2026-11-18.md), [predeclared follow-up](followup-2026-11-25.md) |
+| Resource budget | Warmup/measurement/analysis time, same-load and same-time comparisons separated | Done: [machine-time-2026-11-17](machine-time-2026-11-17.md) |
+| External validity | Repeated OSS cases, additional local pages/sessions, actual sitespeed comparison with balanced tool order | Done within scope: [OSS replication](oss-replication-2026-11-04.md), [Phanpy pilot](external-pilot-2026-11-06.md), [sitespeed.io](sitespeed.md), [laptop pilot](local-comparison.md); an organisation pilot is out of scope |
+| History | Past-only training, later evaluation, overlap/dependence acknowledged; calibrate alert clusters/delay, not only window counts | Done: [temporal hold-out](history-holdout-2026-11-17.md); advisory only, automatic blocking not justified |
+| Reproducibility | Frozen data/source checksums, versioned protocols, scripts, tables, seeds, explicit exclusions | Done: releases 0.1.0 and 0.2.0 archived ([software DOI](https://doi.org/10.5281/zenodo.24352383)); data snapshot of 25 November ([data DOI](https://doi.org/10.5281/zenodo.24648228)) |
 
 ## Candidate and prospective evaluation
 

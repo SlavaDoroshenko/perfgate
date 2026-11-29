@@ -1,6 +1,7 @@
 # perfgate
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24352383.svg)](https://doi.org/10.5281/zenodo.24352383)
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648228.svg)](https://doi.org/10.5281/zenodo.24648228)
 
 Statistical detection of frontend performance regressions in CI.
 
@@ -101,6 +102,9 @@ Research documents: [roadmap](docs/roadmap.md), [completion criteria](docs/resea
 | `docs/history-cpd.md` | change point detection on the main-branch history, raw vs CPU-adjusted |
 
 ## Analysis
+
+The raw measurements are on the `data` branch; a snapshot of 25 November 2026 is
+archived as a dataset: [10.5281/zenodo.24648228](https://doi.org/10.5281/zenodo.24648228).
 
 ```sh
 git fetch origin data && git worktree add ../perfgate-data data
