@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+### Changed
+
+- The advisory rare long-task note uses a count rule instead of the Welch test: per page,
+  threshold = base median TBT + max(100 ms, 20%); a warning when at least two PR loads
+  exceed it and no base load does (`scripts/tail_exceedance.py`). `tail.json` has schema
+  `perfgate-tail/2` (threshold, loads above it on each side, slowest PR load); the
+  comment still renders schema 1 files. The verdict is unchanged.
+
+### Evaluated
+
+- Predeclared follow-up cohort, 779 jobs and 39,480 loads on GitHub runners
+  ([report](docs/followup-2026-11-25.md)): the count rule warned 133/150 jobs with three
+  800 ms stalls in twenty loads (the old rule 94/150 on the same jobs); false warnings
+  0/100 without competing load, 0/100 with the load on separate CPUs, 5/200 with it on
+  shared CPUs. Under competing load: A/A 5/200 false alarms (target missed by one),
+  TBT +10% 94/100 with 60 loads per variant and 83/100 with isolated CPUs at 20 loads.
+
 ## 0.1.0 (2026-11-18)
 
 First release. The statistical policy is `browser-candidate-2026-10-30`, frozen on

@@ -1,4 +1,4 @@
-# Roadmap, updated 18 November 2026
+# Roadmap, updated 29 November 2026
 
 Completion criteria: [research-completion.md](research-completion.md). Results in order
 of evidence: the [confirmatory cohort](prospective-confirmatory-2026-11-11.md), then the
@@ -17,7 +17,8 @@ except for marked corrections.
   ([gitlab-ce-validation-2026-11-16.md](gitlab-ce-validation-2026-11-16.md)).
 - Docker image with the pinned Chrome, offline installation; x86-64 smoke in CI
   ([docker.md](docker.md)); published to ghcr.io on release tags.
-- Advisory rare long-task note (`tail.json`) in the comment, never part of the verdict
+- Advisory rare long-task note (`tail.json`) in the comment, never part of the verdict;
+  since 0.2.0 a count rule confirmed on new data
   ([pr-comments.md](pr-comments.md#rare-long-tasks)).
 - Main-branch history and static dashboard with advisory change-point warnings
   ([history.md](history.md)); this repository's own history is on GitHub Pages.
@@ -47,6 +48,11 @@ except for marked corrections.
   rare-stall jobs warned, below target) and background CPU load as on a shared single
   server (interleaved 1/100 vs sequential 7/100 false alarms; TBT sensitivity drops).
   Scheduled research collection ended on 18 November.
+- [Predeclared follow-up cohort](followup-2026-11-25.md), 779 jobs, 19–25 November,
+  retesting the three missed targets: the new count rule for rare long tasks warned
+  133/150 stalled jobs (target met) with no false warning without competing load or
+  with isolated CPUs; TBT +10% under load 94/100 with 60 loads (target met) and 83/100
+  with isolated CPUs (missed); A/A under load 5/200 (missed by one alarm).
 
 ## Not in scope of this release
 

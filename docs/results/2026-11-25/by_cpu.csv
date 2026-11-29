@@ -1,0 +1,39 @@
+key,cpu_model,jobs,alarms,tbt,tail
+load-aa,AMD EPYC 7763 64-Core Processor,30,0,0,0
+load-aa,AMD EPYC 9V45 96-Core Processor,8,1,1,0
+load-aa,AMD EPYC 9V74 80-Core Processor,40,0,0,0
+load-aa,INTEL(R) XEON(R) PLATINUM 8573C,7,0,0,0
+load-aa,Intel(R) Xeon(R) 6973P-C,4,0,0,0
+load-aa,Intel(R) Xeon(R) 6975P-C,108,4,2,5
+load-aa,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,0,0,0
+load-lt10-r60,AMD EPYC 7763 64-Core Processor,16,13,13,0
+load-lt10-r60,AMD EPYC 9V45 96-Core Processor,5,5,5,0
+load-lt10-r60,AMD EPYC 9V74 80-Core Processor,18,17,17,0
+load-lt10-r60,INTEL(R) XEON(R) PLATINUM 8573C,6,6,6,0
+load-lt10-r60,Intel(R) Xeon(R) 6975P-C,54,53,52,0
+load-lt10-r60,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,1,1,0
+pin-aa,AMD EPYC 7763 64-Core Processor,13,0,0,0
+pin-aa,AMD EPYC 9V45 96-Core Processor,6,0,0,0
+pin-aa,AMD EPYC 9V74 80-Core Processor,15,0,0,0
+pin-aa,INTEL(R) XEON(R) PLATINUM 8573C,7,0,0,0
+pin-aa,Intel(R) Xeon(R) 6973P-C,1,0,0,0
+pin-aa,Intel(R) Xeon(R) 6975P-C,56,1,1,0
+pin-aa,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,0,0,0
+pin-lt10,AMD EPYC 7763 64-Core Processor,10,10,10,0
+pin-lt10,AMD EPYC 9V45 96-Core Processor,16,16,16,1
+pin-lt10,AMD EPYC 9V74 80-Core Processor,15,15,15,0
+pin-lt10,INTEL(R) XEON(R) PLATINUM 8573C,4,4,4,0
+pin-lt10,Intel(R) Xeon(R) 6975P-C,53,39,36,12
+pin-lt10,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,2,2,2,0
+tail-aa,AMD EPYC 7763 64-Core Processor,15,0,0,0
+tail-aa,AMD EPYC 9V45 96-Core Processor,6,0,0,0
+tail-aa,AMD EPYC 9V74 80-Core Processor,15,0,0,0
+tail-aa,INTEL(R) XEON(R) PLATINUM 8573C,8,0,0,0
+tail-aa,Intel(R) Xeon(R) 6975P-C,55,1,0,0
+tail-aa,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,1,0,0,0
+tail-rare,AMD EPYC 7763 64-Core Processor,21,0,0,21
+tail-rare,AMD EPYC 9V45 96-Core Processor,10,0,0,8
+tail-rare,AMD EPYC 9V74 80-Core Processor,31,0,0,31
+tail-rare,INTEL(R) XEON(R) PLATINUM 8573C,8,0,0,8
+tail-rare,Intel(R) Xeon(R) 6975P-C,77,0,0,62
+tail-rare,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,3,0,0,3

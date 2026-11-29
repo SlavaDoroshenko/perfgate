@@ -115,16 +115,24 @@ difference with no regression (or the reverse) is possible.
 
 The gate compares medians, so a few loads with a long main-thread stall do not move
 it. The action, the Docker image (`perfgate tail <report dir>`) and the GitLab
-template therefore also write `tail.json`: per page, a one-sided Welch t-test on mean
-TBT, Holm over the pages, with a warning when the adjusted p < 0.05 and mean TBT rose
-by more than max(10%, 20 ms) (`scripts/tail_signal.py`). Only warned pages appear in
-the comment, as an advisory table of mean and median TBT change. The verdict and the
-exit code never depend on it.
+template therefore also write `tail.json`. Per page, the threshold is the base median
+TBT plus max(100 ms, 20% of it); the page is warned when at least two PR loads are above
+the threshold and no base load is (`scripts/tail_exceedance.py`). Only warned pages
+appear in the comment, as an advisory table: the threshold, how many loads of each side
+exceeded it, the slowest PR load and the median change. The verdict and the exit code
+never depend on it.
 
-Evaluated in the [follow-up cohorts](extensions-2026-11-18.md#b-advisory-tail-signal-for-tbt):
-no warning in 500 unchanged checks (200 four-page suites and 300 single-page jobs,
-including a loaded runner); 67 of 100 jobs with three 800 ms stalls in twenty PR loads
-were warned. A missing note is therefore no evidence that there are no stalls.
+Evaluated on new data after the rule was fixed
+([follow-up cohort](followup-2026-11-25.md#b2-count-rule-for-rare-long-tasks)): 133 of
+150 jobs with three 800 ms stalls in twenty PR loads were warned (89%); no false warning
+in 100 unchanged jobs without competing load and in 100 with the competing load on
+separate CPUs; 5 of 200 unchanged jobs under competing load on shared CPUs, all on the
+fastest runner CPU. Most misses were stalls that ended after the TBT window on that CPU.
+A missing note is therefore no evidence that there are no stalls.
+
+Until 0.1.0 the note used a one-sided Welch test on mean TBT; it warned only 63–67% of
+the same stalled jobs because the slow loads inflate the variance the test divides by.
+The comment still renders a `tail.json` of the old schema.
 
 Without the action:
 
