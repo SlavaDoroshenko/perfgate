@@ -35,14 +35,17 @@ LCP and TBT (lower bound ≥ 80%) are met. The CLS target is not: the demo page 
 has unstable CLS on newer runner CPUs. On a page with deterministic layout the same
 gate found CLS +10% and +25% in 100/100 jobs each, with 0/100 false alarms
 ([follow-up cohorts](docs/extensions-2026-11-18.md)). Known blind spots: TBT changes
-below the 5% margin, and rare long tasks that move the mean but not the median; an
-advisory note in the comment catches about two thirds of them and never fired on 500
-unchanged checks.
+below the 5% margin, and rare long tasks that move the mean but not the median. An
+advisory note in the comment, which counts loads far above the base median, caught 89%
+of jobs with three 800 ms stalls in twenty loads and fired on none of 200 unchanged
+jobs without competing CPU load ([follow-up cohort](docs/followup-2026-11-25.md)).
 
 With background CPU load on the runner, as on a shared single CI server, interleaved
 order kept false alarms at 1/100 against 7/100 for sequential order, and FCP +5% was
-still found in 100/100 jobs; TBT +10% dropped to 61/100, so run the measurement alone
-on the machine when TBT matters.
+still found in 100/100 jobs; TBT +10% dropped to 61/100. A predeclared follow-up gave
+5/200 false alarms (2.5%, upper bound 5.7%), TBT +10% 94/100 with 60 loads per variant
+and 83/100 with the browser on its own CPUs; so give the measurement its own CPUs
+(`cpuset_cpus`) or run it alone on the machine when TBT matters.
 Change-point detection on the history of `main` is several times less sensitive on
 shared runners and stays advisory ([history-cpd.md](docs/history-cpd.md)).
 

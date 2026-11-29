@@ -1,0 +1,95 @@
+{
+  "protocol": "followup-2026-11-19",
+  "protocol_sha256": "48c567031e17965e3a3ee0444d87a7c6578f78dfdc7c18c17e155af4998a7f18",
+  "runs": 26,
+  "jobs": 779,
+  "invalid_jobs": 0,
+  "data_from": "2026-11-19 14:57:01.532000+00:00",
+  "data_through": "2026-11-25 22:50:51.834000+00:00",
+  "loads": 39480,
+  "tail_stalls_executed": 468
+}
+study           job                                 measure   k   n  planned_n     rate    wilson_lo  wilson_hi        target   met  invalid  after_fixed_sample  days
+   B2     tail-rare                        count rule warns 133 150        150 0.886667 8.259973e-01   0.928026 lower >= 0.80  True        0                   6     3
+   B2       tail-aa                        count rule warns   0 100        100 0.000000 3.469447e-18   0.036993 upper <= 0.05  True        0                   4     3
+   B2       load-aa                        count rule warns   5 200        200 0.025000 1.072472e-02   0.057178 upper <= 0.05 False        0                   7     3
+   B2        pin-aa                        count rule warns   0 100        100 0.000000 3.469447e-18   0.036993 upper <= 0.05  True        0                   4     3
+   B2     tail-rare        old Welch rule warns (reference)  94 150        150 0.626667 5.470059e-01   0.700002                None        0                   6     3
+   B2     tail-rare          gate: TBT detected (reference)   0 150        150 0.000000 1.734723e-18   0.024970                None        0                   6     3
+   C1       load-aa                  gate alarm, any metric   5 200        200 0.025000 1.072472e-02   0.057178 upper <= 0.05 False        0                   7     3
+   C1       load-aa                 gate alarm, FCP/LCP/TBT   4 200        200 0.020000 7.804426e-03   0.050287                None        0                   7     3
+   C3 load-lt10-r60                  TBT detected, 60 loads  94 100        100 0.940000 8.752318e-01   0.972214 lower >= 0.80  True        0                   4     3
+   C3      pin-lt10            TBT detected, separate vCPUs  83 100        100 0.830000 7.445200e-01   0.891064 lower >= 0.80 False        0                   4     3
+   C3        pin-aa  gate alarm, any metric, separate vCPUs   1 100        100 0.010000 1.767432e-03   0.054486 upper <= 0.05 False        0                   4     3
+   C3        pin-aa gate alarm, FCP/LCP/TBT, separate vCPUs   1 100        100 0.010000 1.767432e-03   0.054486                None        0                   4     3
+          job metric  flagged   n  median_rel_effect
+      load-aa    fcp        3 200          -0.001480
+      load-aa    lcp        4 200          -0.000135
+      load-aa    tbt        3 200          -0.001142
+      load-aa    cls        1 200           0.000000
+load-lt10-r60    fcp       45 100           0.012275
+load-lt10-r60    lcp       48 100           0.021613
+load-lt10-r60    tbt       94 100           0.121422
+load-lt10-r60    cls        1 100          -0.287679
+       pin-aa    fcp        1 100          -0.000594
+       pin-aa    lcp        1 100          -0.000445
+       pin-aa    tbt        1 100          -0.000888
+       pin-aa    cls        0 100           0.000000
+     pin-lt10    fcp       21 100           0.005970
+     pin-lt10    lcp       36 100           0.032171
+     pin-lt10    tbt       83 100           0.120942
+     pin-lt10    cls        1 100          -0.143840
+      tail-aa    fcp        0 100          -0.000067
+      tail-aa    lcp        0 100          -0.000212
+      tail-aa    tbt        0 100          -0.000622
+      tail-aa    cls        1 100           0.000000
+    tail-rare    fcp        0 150          -0.000105
+    tail-rare    lcp        0 150           0.001121
+    tail-rare    tbt        0 150           0.002705
+    tail-rare    cls        0 150           0.000000
+          key  fcp_base_relmad  lcp_base_relmad  tbt_base_relmad
+      load-aa         0.014543         0.013865         0.038840
+load-lt10-r60         0.015482         0.015555         0.037216
+       pin-aa         0.009702         0.011041         0.035141
+     pin-lt10         0.008881         0.010583         0.032737
+      tail-aa         0.002438         0.003255         0.010457
+    tail-rare         0.002492         0.003392         0.010524
+          key                                     cpu_model  jobs  alarms  tbt  tail
+      load-aa               AMD EPYC 7763 64-Core Processor    30       0    0     0
+      load-aa               AMD EPYC 9V45 96-Core Processor     8       1    1     0
+      load-aa               AMD EPYC 9V74 80-Core Processor    40       0    0     0
+      load-aa               INTEL(R) XEON(R) PLATINUM 8573C     7       0    0     0
+      load-aa                      Intel(R) Xeon(R) 6973P-C     4       0    0     0
+      load-aa                      Intel(R) Xeon(R) 6975P-C   108       4    2     5
+      load-aa Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     3       0    0     0
+load-lt10-r60               AMD EPYC 7763 64-Core Processor    16      13   13     0
+load-lt10-r60               AMD EPYC 9V45 96-Core Processor     5       5    5     0
+load-lt10-r60               AMD EPYC 9V74 80-Core Processor    18      17   17     0
+load-lt10-r60               INTEL(R) XEON(R) PLATINUM 8573C     6       6    6     0
+load-lt10-r60                      Intel(R) Xeon(R) 6975P-C    54      53   52     0
+load-lt10-r60 Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     1       1    1     0
+       pin-aa               AMD EPYC 7763 64-Core Processor    13       0    0     0
+       pin-aa               AMD EPYC 9V45 96-Core Processor     6       0    0     0
+       pin-aa               AMD EPYC 9V74 80-Core Processor    15       0    0     0
+       pin-aa               INTEL(R) XEON(R) PLATINUM 8573C     7       0    0     0
+       pin-aa                      Intel(R) Xeon(R) 6973P-C     1       0    0     0
+       pin-aa                      Intel(R) Xeon(R) 6975P-C    56       1    1     0
+       pin-aa Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     2       0    0     0
+     pin-lt10               AMD EPYC 7763 64-Core Processor    10      10   10     0
+     pin-lt10               AMD EPYC 9V45 96-Core Processor    16      16   16     1
+     pin-lt10               AMD EPYC 9V74 80-Core Processor    15      15   15     0
+     pin-lt10               INTEL(R) XEON(R) PLATINUM 8573C     4       4    4     0
+     pin-lt10                      Intel(R) Xeon(R) 6975P-C    53      39   36    12
+     pin-lt10 Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     2       2    2     0
+      tail-aa               AMD EPYC 7763 64-Core Processor    15       0    0     0
+      tail-aa               AMD EPYC 9V45 96-Core Processor     6       0    0     0
+      tail-aa               AMD EPYC 9V74 80-Core Processor    15       0    0     0
+      tail-aa               INTEL(R) XEON(R) PLATINUM 8573C     8       0    0     0
+      tail-aa                      Intel(R) Xeon(R) 6975P-C    55       1    0     0
+      tail-aa Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     1       0    0     0
+    tail-rare               AMD EPYC 7763 64-Core Processor    21       0    0    21
+    tail-rare               AMD EPYC 9V45 96-Core Processor    10       0    0     8
+    tail-rare               AMD EPYC 9V74 80-Core Processor    31       0    0    31
+    tail-rare               INTEL(R) XEON(R) PLATINUM 8573C     8       0    0     8
+    tail-rare                      Intel(R) Xeon(R) 6975P-C    77       0    0    62
+    tail-rare Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz     3       0    0     3

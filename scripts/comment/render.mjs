@@ -125,20 +125,31 @@ export function parseAssets(raw) {
   return { totals, counts, files, truncated };
 }
 
-/** Validates a tail.json object produced by scripts/tail/tail-note.py. */
+/**
+ * Validates a tail.json object produced by scripts/tail/tail-note.py: schema 2 (count
+ * rule, since 0.2.0) or schema 1 (Welch rule of 0.1.0, still read for old artifacts).
+ */
 export function parseTail(raw) {
-  if (!isObject(raw) || raw.schema !== 'perfgate-tail/1' || !Array.isArray(raw.pages)) throw new Error('tail: unknown schema');
-  return raw.pages.slice(0, MAX_METRICS).map((page, i) => {
+  const version = isObject(raw) && { 'perfgate-tail/1': 1, 'perfgate-tail/2': 2 }[raw.schema];
+  if (!version || !Array.isArray(raw.pages)) throw new Error('tail: unknown schema');
+  const pages = raw.pages.slice(0, MAX_METRICS).map((page, i) => {
     const at = `tail.pages[${i}]`;
     if (!isObject(page) || typeof page.name !== 'string') throw new Error(`${at}: name invalid`);
-    const p = finite(page.p_holm, `${at}.p_holm`);
-    if (p < 0 || p > 1) throw new Error(`${at}.p_holm: outside [0, 1]`);
-    return {
-      name: page.name, n: count(page.n, `${at}.n`), p, warning: bool(page.warning, `${at}.warning`),
-      baseMean: finite(page.base_mean, `${at}.base_mean`), prMean: finite(page.pr_mean, `${at}.pr_mean`),
+    const common = {
+      name: page.name, n: count(page.n, `${at}.n`), warning: bool(page.warning, `${at}.warning`),
       baseMedian: finite(page.base_median, `${at}.base_median`), prMedian: finite(page.pr_median, `${at}.pr_median`),
     };
+    if (version === 2) {
+      return {
+        ...common, threshold: finite(page.threshold_ms, `${at}.threshold_ms`), prMax: finite(page.pr_max, `${at}.pr_max`),
+        slowPr: count(page.slow_pr, `${at}.slow_pr`), slowBase: count(page.slow_base, `${at}.slow_base`),
+      };
+    }
+    const p = finite(page.p_holm, `${at}.p_holm`);
+    if (p < 0 || p > 1) throw new Error(`${at}.p_holm: outside [0, 1]`);
+    return { ...common, p, baseMean: finite(page.base_mean, `${at}.base_mean`), prMean: finite(page.pr_mean, `${at}.pr_mean`) };
   });
+  return Object.assign(pages, { version });
 }
 
 async function readJson(path) {
@@ -310,13 +321,25 @@ function renderTail(tail) {
   if (tail.error) return [`Rare long tasks: ${escapeText(tail.error, 300)}`, ''];
   const warned = tail.filter(page => page.warning);
   if (!warned.length) return [];
-  const lines = ['**Rare long tasks (advisory, does not change the verdict):** mean TBT rose much more than the median, ' +
-    'so a few loads were far slower than the rest.', '',
-  '| Page | Base mean | PR mean | Mean change | Median change | Welch p, Holm |', '|---|---:|---:|---:|---:|---:|'];
+  if (tail.version === 1) {
+    const lines = ['**Rare long tasks (advisory, does not change the verdict):** mean TBT rose much more than the median, ' +
+      'so a few loads were far slower than the rest.', '',
+    '| Page | Base mean | PR mean | Mean change | Median change | Welch p, Holm |', '|---|---:|---:|---:|---:|---:|'];
+    for (const page of warned) {
+      lines.push(`| ${escapeText(page.name, 60)} | ${formatValue(page.baseMean, 'ms')} | ${formatValue(page.prMean, 'ms')} | ` +
+        `${signed(page.prMean - page.baseMean, 'ms')} (${percent(page.baseMean, page.prMean)}) | ` +
+        `${signed(page.prMedian - page.baseMedian, 'ms')} (${percent(page.baseMedian, page.prMedian)}) | ${formatP(page.p)} |`);
+    }
+    lines.push('');
+    return lines;
+  }
+  const lines = ['**Rare long tasks (advisory, does not change the verdict):** a few PR loads had far more TBT ' +
+    'than any base load, while the median barely moved.', '',
+  '| Page | Base median TBT | Threshold | PR loads above | Base loads above | Slowest PR load | Median change |', '|---|---:|---:|---:|---:|---:|---:|'];
   for (const page of warned) {
-    lines.push(`| ${escapeText(page.name, 60)} | ${formatValue(page.baseMean, 'ms')} | ${formatValue(page.prMean, 'ms')} | ` +
-      `${signed(page.prMean - page.baseMean, 'ms')} (${percent(page.baseMean, page.prMean)}) | ` +
-      `${signed(page.prMedian - page.baseMedian, 'ms')} (${percent(page.baseMedian, page.prMedian)}) | ${formatP(page.p)} |`);
+    lines.push(`| ${escapeText(page.name, 60)} | ${formatValue(page.baseMedian, 'ms')} | ${formatValue(page.threshold, 'ms')} | ` +
+      `${page.slowPr} of ${page.n} | ${page.slowBase} of ${page.n} | ${formatValue(page.prMax, 'ms')} | ` +
+      `${signed(page.prMedian - page.baseMedian, 'ms')} (${percent(page.baseMedian, page.prMedian)}) |`);
   }
   lines.push('');
   return lines;
@@ -405,7 +428,8 @@ export function renderComment(reports, options = {}) {
     '- Intervals are descriptive pointwise bootstrap intervals of the median difference; they do not decide the verdict.',
     '- "Invalid" means failed loads, missing metrics or a broken protocol. Never treat it as a pass.',
     '- This comment reports measurements of pull request code. It is advisory; to block merges, require the measurement job (a required status check on GitHub, "pipelines must succeed" on GitLab).',
-    ...(reports.some(r => Array.isArray(r.tail) && r.tail.some(page => page.warning)) ? ['- Rare long tasks: a one-sided Welch test on mean TBT, Holm over pages, shown when the mean rose by more than max(10%, 20 ms). It catches a few very slow loads that the median ignores. It is a hint to look at the trace, not a verdict.'] : []),
+    ...(reports.some(r => Array.isArray(r.tail) && r.tail.version === 2 && r.tail.some(page => page.warning)) ? ['- Rare long tasks: shown when at least two PR loads have TBT above the base median plus max(100 ms, 20%) and no base load does. It catches a few very slow loads that the median ignores. It is a hint to look at the trace, not a verdict.'] : []),
+    ...(reports.some(r => Array.isArray(r.tail) && r.tail.version === 1 && r.tail.some(page => page.warning)) ? ['- Rare long tasks (0.1.0 rule): a one-sided Welch test on mean TBT, Holm over pages, shown when the mean rose by more than max(10%, 20 ms). It is a hint to look at the trace, not a verdict.'] : []),
     ...(reports.some(r => r.assets) ? ['- Built assets compare the two build outputs file by file, with content hashes stripped from names. They can explain a verdict but do not change it.'] : []),
     '', '</details>', '');
   let body = lines.join('\n');

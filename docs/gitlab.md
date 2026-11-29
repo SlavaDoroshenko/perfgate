@@ -111,6 +111,13 @@ Notes from the CE run:
 - When a merge request's net diff is empty (for example a change and its revert),
   GitLab leaves `CI_MERGE_REQUEST_DIFF_BASE_SHA` unset; the template then fetches
   the target branch and compares against `git merge-base`.
+- On a shared single runner machine, give the measurement job its own CPUs: in
+  the Docker executor set `cpuset_cpus` (for example `"0,1"`) for a runner that
+  takes only perfgate jobs, and keep builds on other CPUs. With competing CPU
+  load on the same vCPUs, unchanged checks alarmed in 5 of 200 jobs and TBT +10%
+  was found in 61 of 100; with the load on separate vCPUs, 1 of 100 and 83 of
+  100 ([follow-up cohort](followup-2026-11-25.md)). Running the job alone on the
+  machine is better still.
 - On an isolated network, preload the runner helper image
   (`registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:<arch>-v<version>`)
   next to the perfgate image; the runner pulls it for the first job.

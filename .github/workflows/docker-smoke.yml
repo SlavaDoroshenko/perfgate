@@ -10,7 +10,7 @@ on:
       - 'packages/collector/**'
       - 'analysis/**'
       - 'scripts/tail/**'
-      - 'scripts/tail_signal.py'
+      - 'scripts/tail_exceedance.py'
       - '.github/workflows/docker-smoke.yml'
   workflow_dispatch:
 permissions:

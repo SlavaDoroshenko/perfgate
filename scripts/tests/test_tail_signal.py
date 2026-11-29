@@ -43,5 +43,7 @@ def test_tail_note_writes_tail_json_beside_the_loads(tmp_path):
     note = Path(__file__).resolve().parents[1] / "tail" / "tail-note.py"
     subprocess.run([sys.executable, str(note), str(tmp_path)], check=True)
     out = json.loads((comparison / "tail.json").read_text())
-    assert out["schema"] == "perfgate-tail/1"
-    assert out["pages"][0]["warning"] and out["pages"][0]["n"] == 20
+    assert out["schema"] == "perfgate-tail/2"
+    page = out["pages"][0]
+    assert page["warning"] and page["n"] == 20 and page["slow_pr"] == 3 and page["slow_base"] == 0
+    assert page["threshold_ms"] > page["base_median"] + 99 and page["pr_max"] > 1000
